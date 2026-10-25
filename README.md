@@ -1,7 +1,7 @@
 # Small IDE for Neovim
 
 A deliberately small, hand-written Neovim configuration for **Neovim 0.12+** on
-**Arch Linux**. Built around native LSP/treesitter/completion APIs instead of a
+**Arch Linux**. Repository: `git@github.com:X-Xer0/Nvim.git`. Built around native LSP/treesitter/completion APIs instead of a
 distribution, with a hard plugin budget, real tests, and plain git for rollback.
 
 - **Machine:** Arch, Neovim REDACTED-VERSION, kitty, Hyprland (works anywhere Neovim does)
@@ -11,9 +11,9 @@ distribution, with a hard plugin budget, real tests, and plain git for rollback.
   still under 20 repos including five theme plugins
 - **No** LazyVim/NvChad/AstroNvim, Mason, noice, bufferline, dashboard, snacks,
   telescope, nvim-cmp, or nvim-lspconfig
-- **Measured on this laptop** (REDACTED-CPU): headless median ~153 ms, TUI median
-  ~259 ms under normal desktop load (numbers vary with desktop load)
-- **Verified on this machine:** 109/109 headless tests pass, all 12 language
+- **Measured on this laptop** (REDACTED-CPU): headless median ~136 ms, TUI median
+  ~248 ms under normal desktop load (numbers vary with desktop load)
+- **Verified on this machine:** 113/113 headless tests pass, all 12 language
   servers attach, all 6 formatters work, real-TUI smoke test passes, machine
   integrity check is clean
 
@@ -121,6 +121,7 @@ Only three places matter for day-to-day changes:
 │       ├── todo.lua         # TODO highlight/search (no plugin)
 │       ├── aesthetic.lua    # :Aesthetic / :Font
 │       ├── doctor.lua       # :ConfigDoctor
+│       ├── dashboard.lua    # ASCII Xer0 landing page (mini.starter)
 │       └── _template.lua    # copy me to add a feature
 ├── lsp/                     # one file per language server
 ├── scripts/                 # install, doctor, backups, machine checks
@@ -214,6 +215,14 @@ line. `:ConfigDoctor` shows what loaded and what failed.
   to the taplo LSP.
 - `:ConformInfo` shows what conform sees.
 
+## Landing page
+
+Starting `nvim` with no file arguments opens the dashboard: large colour-graded
+ASCII **Xer0**, quick actions for finding files, live grep, recent files, new
+file, explorer, replace, TODOs, themes, and health. `:Dashboard` or
+`<leader>?` opens it again. It uses `mini.starter`, already part of mini.nvim, so
+it adds no plugin.
+
 ## Explorer and previews
 
 - `Ctrl+B` (or `<leader>e`) toggles mini.files. `Ctrl+Shift+E` also works because
@@ -248,7 +257,7 @@ line. `:ConfigDoctor` shows what loaded and what failed.
 
 | Command | What it does |
 |---|---|
-| `make test` | Headless spec: 109 checks — options, 16 plugins, keymaps, themes, parsers, 12 LSP servers, diagnostics, 6 formatters, Markdown, sessions, image/PDF command, large-file guard |
+| `make test` | Headless spec: 113 checks — options, 16 plugins, keymaps, themes, parsers, 12 LSP servers, diagnostics, 6 formatters, Markdown, sessions, image/PDF command, dashboard, large-file guard |
 | `make e2e` | Real pty TUI: starts Neovim, opens a C++ file, quits cleanly |
 | `make bench` | Median headless/TUI startup and plugin count |
 | `make doctor` | Tool/LSP/formatter/font report; `make doctor-strict` exits non-zero if tools are missing |

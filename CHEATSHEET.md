@@ -151,6 +151,7 @@ lazygit yourself and a keymap.
 | `:Aesthetic` | Theme or font picker |
 | `:Theme` | Theme picker |
 | `:Font` | kitty font picker |
+| `:Dashboard` / `<leader>?` | Xer0 landing page |
 | `:ConfigDoctor` | Health report |
 | `:TSInstallAll` | Install/update all treesitter parsers |
 

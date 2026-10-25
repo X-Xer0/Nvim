@@ -44,6 +44,7 @@ local features = {
   'todo',       -- TODO/FIXME search and highlight (no plugin)
   'aesthetic',  -- :Aesthetic / :Font (themes + kitty fonts)
   'doctor',     -- :ConfigDoctor
+  'dashboard',  -- mini.starter landing page (no extra plugin)
 }
 
 for _, name in ipairs(features) do

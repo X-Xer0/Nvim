@@ -112,7 +112,7 @@ check('flash on s', map_exists('s', 'n'))
 check('mini.surround on gsa', map_exists('gsa', 'n'))
 check('comment toggle', map_exists('<C-_>', 'n') or map_exists('<C-/>', 'n'))
 
-for _, cmd in ipairs({ 'Theme', 'ThemeInstallAll', 'Font', 'Aesthetic', 'ConfigDoctor', 'Replace', 'Todo', 'Format', 'TSInstallAll', 'Preview' }) do
+for _, cmd in ipairs({ 'Theme', 'ThemeInstallAll', 'Font', 'Aesthetic', 'ConfigDoctor', 'Replace', 'Todo', 'Format', 'TSInstallAll', 'Preview', 'Dashboard' }) do
   check('command :' .. cmd, vim.fn.exists(':' .. cmd) == 2)
 end
 
@@ -276,7 +276,16 @@ check('doctor report has no errors', (function()
   return false
 end)())
 
--- 13. Summary --------------------------------------------------------------
+-- 13. Dashboard -----------------------------------------------------------
+local dash_ok = pcall(vim.cmd, 'Dashboard')
+vim.wait(300)
+check('dashboard opens', dash_ok and vim.bo.filetype == 'ministarter')
+local dash_text = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\n')
+check('dashboard contains Xer0 ASCII header', dash_text:find('██╗  ██╗', 1, true) ~= nil)
+check('dashboard contains actions', dash_text:find('Find file', 1, true) ~= nil and dash_text:find('Health check', 1, true) ~= nil)
+pcall(vim.cmd, 'bdelete!')
+
+-- 14. Summary --------------------------------------------------------------
 print(('\n%d passed, %d failed, %d skipped'):format(T.pass, T.fail, T.skip))
 if T.fail > 0 then
   vim.cmd('cquit 1')
