@@ -1,0 +1,22 @@
+-- COPY ME: add a feature in three steps.
+--
+-- 1. Copy this file to lua/features/my_feature.lua.
+-- 2. Edit it. Declare every plugin it needs with vim.pack.add at the top.
+-- 3. Add 'my_feature' to the `features` list in init.lua.
+--
+-- To disable: remove/comment the name in init.lua (and optionally delete this file).
+-- Everything in this file runs after Neovim 0.12 has loaded.
+
+-- Example plugin (remove if the feature needs none):
+-- vim.pack.add({
+--   { src = 'https://github.com/owner/plugin' },
+-- })
+--
+-- require('plugin').setup({})
+--
+-- Example keymap:
+-- vim.keymap.set('n', '<leader>xx', function()
+--   vim.notify('my feature ran')
+-- end, { desc = 'My feature' })
+--
+-- Keep the file under ~120 lines. If it grows, split it into lib/ helpers.
