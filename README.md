@@ -7,13 +7,13 @@ distribution, with a hard plugin budget, real tests, and plain git for rollback.
 - **Machine:** Arch, Neovim REDACTED-VERSION, kitty, Hyprland (works anywhere Neovim does)
 - **Core plugins:** 7 (fzf-lua, gitsigns, conform, nvim-treesitter, mini.nvim,
   which-key, blink.cmp)
-- **Requested extras:** grug-far, flash, render-markdown — still under 20 repos
-  including five theme plugins
+- **Requested extras:** grug-far, flash, render-markdown, image/PDF preview —
+  still under 20 repos including five theme plugins
 - **No** LazyVim/NvChad/AstroNvim, Mason, noice, bufferline, dashboard, snacks,
   telescope, nvim-cmp, or nvim-lspconfig
-- **Measured on this laptop** (REDACTED-CPU): headless median ~161 ms, TUI median
-  ~267 ms under normal desktop load
-- **Verified on this machine:** 108/108 headless tests pass, all 12 language
+- **Measured on this laptop** (REDACTED-CPU): headless median ~153 ms, TUI median
+  ~259 ms under normal desktop load (numbers vary with desktop load)
+- **Verified on this machine:** 109/109 headless tests pass, all 12 language
   servers attach, all 6 formatters work, real-TUI smoke test passes, machine
   integrity check is clean
 
@@ -29,7 +29,7 @@ distribution, with a hard plugin budget, real tests, and plain git for rollback.
 | Formatting | [conform.nvim](https://github.com/stevearc/conform.nvim): clang-format, ruff, stylua, prettier, shfmt |
 | Editing | Built-in `gc`, snippets, [mini.ai/pairs/surround](https://github.com/nvim-mini/mini.nvim), flash |
 | UI | five themes, one Nerd Font icon provider, minimal custom statusline, which-key |
-| Extras | mini.files explorer, grug-far replace, sessions, in-buffer Markdown rendering, TODO picker |
+| Extras | mini.files explorer with Enter/Tab open, image/PDF preview, grug-far replace, sessions, Markdown rendering, TODO picker |
 | Plugins | Built-in `vim.pack` + committed [`nvim-pack-lock.json`](nvim-pack-lock.json) |
 | Tests | Headless acceptance + real-TUI smoke + startup benchmark + machine-integrity check |
 
@@ -114,6 +114,7 @@ Only three places matter for day-to-day changes:
 │       ├── format.lua       # conform + format-on-save
 │       ├── git.lua          # gitsigns
 │       ├── explorer.lua     # mini.files
+│       ├── preview.lua      # image/PDF preview via kitty graphics
 │       ├── replace.lua      # grug-far
 │       ├── sessions.lua     # mini.sessions
 │       ├── markdown.lua     # render-markdown
@@ -213,6 +214,25 @@ line. `:ConfigDoctor` shows what loaded and what failed.
   to the taplo LSP.
 - `:ConformInfo` shows what conform sees.
 
+## Explorer and previews
+
+- `Ctrl+B` (or `<leader>e`) toggles mini.files. `Ctrl+Shift+E` also works because
+  `scripts/kitty.sh` maps kitty's URL-hint shortcut to Ctrl+B. `Enter`/`Tab`
+  open a file and close the explorer; `l`/`L` are the mini.files native
+  equivalents. Directories open with the same keys.
+- Text files preview automatically in the explorer's preview pane.
+- Put the cursor on an image or PDF in the explorer and press `Ctrl+P`, or run
+  `:Preview` / `<leader>up`, to open a floating preview. Images render through
+  kitty's graphics protocol; PDFs show page 1 (rasterized with `pdftoppm`).
+  `q`/`Esc` closes the preview.
+- In mini.files, `<C-p>` is a buffer-local preview key; it does not conflict with
+  the global quick-open `Ctrl+P`.
+- ImageMagick (`magick`/`identify`) and poppler (`pdftoppm`) are already in the
+  package list; no extra packages are needed.
+- `scripts/kitty.sh` adds `~/.config/kitty/ide-keys.conf`, mapping kitty's
+  `Ctrl+Shift+E` to `Ctrl+B` so the VS Code shortcut works. Both kitty includes
+  (`fonts.conf`, `ide-keys.conf`) are backed up next to `kitty.conf`.
+
 ## LSP notes
 
 - pyright runs with `diagnosticMode = openFilesOnly` so big Python repos do not
@@ -228,7 +248,7 @@ line. `:ConfigDoctor` shows what loaded and what failed.
 
 | Command | What it does |
 |---|---|
-| `make test` | Headless spec: 108 checks — options, 15 plugins, keymaps, themes, parsers, 12 LSP servers, diagnostics, 6 formatters, Markdown, sessions, large-file guard |
+| `make test` | Headless spec: 109 checks — options, 16 plugins, keymaps, themes, parsers, 12 LSP servers, diagnostics, 6 formatters, Markdown, sessions, image/PDF command, large-file guard |
 | `make e2e` | Real pty TUI: starts Neovim, opens a C++ file, quits cleanly |
 | `make bench` | Median headless/TUI startup and plugin count |
 | `make doctor` | Tool/LSP/formatter/font report; `make doctor-strict` exits non-zero if tools are missing |

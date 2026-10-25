@@ -101,7 +101,7 @@ end
 for _, name in ipairs(expected_plugins) do
   check('plugin: ' .. name, loaded_plugins[name] ~= nil)
 end
-check('plugin count is 15', #vim.pack.get() == 15, #vim.pack.get())
+check('plugin count is 16', #vim.pack.get() == 16, #vim.pack.get())
 
 -- 3. Keymaps and commands -------------------------------------------------
 for _, key in ipairs({ '<C-p>', '<C-f>', '<C-b>', '<C-S-m>', '<C-S-g>', '<C-S-i>', '<F1>', '<C-s>', '<leader>sr', '<leader>qs', '<leader>st', '<leader>ua', '<leader>ut', '<leader>gg', '<leader>uh', '<leader>bd', '<leader>ff', '<leader>fg', '<leader>ss', '<leader>xx' }) do
@@ -112,7 +112,7 @@ check('flash on s', map_exists('s', 'n'))
 check('mini.surround on gsa', map_exists('gsa', 'n'))
 check('comment toggle', map_exists('<C-_>', 'n') or map_exists('<C-/>', 'n'))
 
-for _, cmd in ipairs({ 'Theme', 'ThemeInstallAll', 'Font', 'Aesthetic', 'ConfigDoctor', 'Replace', 'Todo', 'Format', 'TSInstallAll' }) do
+for _, cmd in ipairs({ 'Theme', 'ThemeInstallAll', 'Font', 'Aesthetic', 'ConfigDoctor', 'Replace', 'Todo', 'Format', 'TSInstallAll', 'Preview' }) do
   check('command :' .. cmd, vim.fn.exists(':' .. cmd) == 2)
 end
 

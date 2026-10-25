@@ -145,17 +145,19 @@ end
 local function pick()
   local items = {}
   for _, name in ipairs(names) do
-    items[#items + 1] = { name, themes[name].label }
+    local marker = name == current and '● ' or '  '
+    items[#items + 1] = marker .. themes[name].label
   end
-  vim.ui.select(items, {
-    prompt = 'Theme',
-    format_item = function(item)
-      local marker = item[1] == current and '● ' or '  '
-      return marker .. item[2]
-    end,
-  }, function(choice)
-    if choice then
-      apply(choice[1])
+  vim.ui.select(items, { prompt = 'Theme' }, function(choice)
+    if not choice then
+      return
+    end
+    for _, name in ipairs(names) do
+      local label = themes[name].label
+      if choice == '● ' .. label or choice == '  ' .. label then
+        apply(name)
+        return
+      end
     end
   end)
 end

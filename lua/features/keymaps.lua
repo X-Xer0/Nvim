@@ -61,6 +61,7 @@ local function toggle_terminal()
     end
   end
   vim.cmd('botright split | terminal')
+  vim.cmd('startinsert')
 end
 
 map({ 'n', 't' }, '<C-`>', toggle_terminal, { desc = 'Toggle terminal' })

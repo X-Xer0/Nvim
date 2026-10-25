@@ -173,13 +173,20 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 -- Sensible terminal buffers.
+-- NOTE: `number`, `relativenumber`, `signcolumn` and `foldcolumn` are window-local.
+-- Passing them through `vim.bo[buf]` breaks fzf-lua's terminal (and any other
+-- terminal opened by a plugin), so set them on the displaying windows only.
+-- Do not call `startinsert` here: fzf-lua explicitly warns that a global
+-- TermOpen startinsert interferes with its input. The IDE terminal toggle does
+-- it for user terminals instead.
 vim.api.nvim_create_autocmd('TermOpen', {
   callback = function(ev)
-    vim.bo[ev.buf].number = false
-    vim.bo[ev.buf].relativenumber = false
-    vim.bo[ev.buf].signcolumn = 'no'
-    vim.bo[ev.buf].foldcolumn = '0'
     vim.bo[ev.buf].scrollback = 10000
-    pcall(vim.cmd, 'startinsert')
+    for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+      vim.wo[win].number = false
+      vim.wo[win].relativenumber = false
+      vim.wo[win].signcolumn = 'no'
+      vim.wo[win].foldcolumn = '0'
+    end
   end,
 })

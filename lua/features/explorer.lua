@@ -1,16 +1,42 @@
 -- File explorer: mini.files (part of mini.nvim, no extra plugin).
--- Toggle with Ctrl+B (VS Code) or <leader>e.
+-- Ctrl+B is the reliable shortcut; kitty itself reserves Ctrl+Shift+E for
+-- "open URL with hints", so that key never reaches Neovim.
+--
+-- mini.files defaults use l/h, not Enter. We add Enter/Tab as open actions so
+-- the explorer behaves like a normal file picker. Enter on a file closes the
+-- explorer and opens the file in the window that was active before it.
 
--- mini.files expects netrw's FileExplorer augroup to exist. Creating the group
--- first avoids a harmless but noisy E216 during startup.
 pcall(vim.api.nvim_create_augroup, 'FileExplorer', { clear = false })
 
-require('mini.files').setup({
-  windows = { preview = true },
+local MiniFiles = require('mini.files')
+
+MiniFiles.setup({
+  windows = {
+    preview = true,
+    width_preview = 60,
+  },
+  mappings = {
+    go_in = 'l',
+    go_in_plus = '<CR>', -- open file and close explorer
+    go_out = 'h',
+    go_out_plus = 'H',
+  },
+})
+
+-- Tab/Shift+Tab are aliases for the same actions.
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'minifiles',
+  callback = function(ev)
+    vim.keymap.set('n', '<Tab>', function()
+      MiniFiles.go_in({ close_on_file = true })
+    end, { buffer = ev.buf, desc = 'Open file/enter directory' })
+    vim.keymap.set('n', '<S-Tab>', function()
+      MiniFiles.go_out()
+    end, { buffer = ev.buf, desc = 'Go to parent directory' })
+  end,
 })
 
 local function toggle_explorer()
-  local MiniFiles = require('mini.files')
   if vim.bo.filetype == 'minifiles' then
     MiniFiles.close()
     return
@@ -23,7 +49,6 @@ local function toggle_explorer()
 end
 
 vim.keymap.set('n', '<C-b>', toggle_explorer, { desc = 'Toggle file explorer' })
-vim.keymap.set('n', '<C-S-e>', toggle_explorer, { desc = 'Toggle file explorer' })
 vim.keymap.set('n', '<leader>e', toggle_explorer, { desc = 'Toggle file explorer' })
 
 require('which-key').add({

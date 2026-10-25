@@ -40,14 +40,19 @@ local function set_font(family)
 end
 
 local function pick_font()
-  vim.ui.select(fonts, {
-    prompt = 'Font (kitty)',
-    format_item = function(item)
-      return item.label .. '  ' .. (font_installed(item.family) and '' or '(not installed)')
-    end,
-  }, function(choice)
-    if choice then
-      set_font(choice.family)
+  local items = {}
+  for _, font in ipairs(fonts) do
+    items[#items + 1] = font.label .. (font_installed(font.family) and '' or '  (not installed)')
+  end
+  vim.ui.select(items, { prompt = 'Font (kitty)' }, function(choice)
+    if not choice then
+      return
+    end
+    for _, font in ipairs(fonts) do
+      if choice:find(font.label, 1, true) == 1 then
+        set_font(font.family)
+        return
+      end
     end
   end)
 end
@@ -55,24 +60,32 @@ end
 local function pick_aesthetic()
   local items = {}
   for _, name in ipairs(themes.names) do
-    items[#items + 1] = { kind = 'theme', value = name, label = 'Theme: ' .. themes.themes[name].label }
+    items[#items + 1] = 'Theme: ' .. themes.themes[name].label
   end
   for _, font in ipairs(fonts) do
-    items[#items + 1] = { kind = 'font', value = font.family, label = 'Font:  ' .. font.label }
+    items[#items + 1] = 'Font:  ' .. font.label
   end
-  vim.ui.select(items, {
-    prompt = 'Aesthetic',
-    format_item = function(item)
-      return item.label
-    end,
-  }, function(choice)
+  vim.ui.select(items, { prompt = 'Aesthetic' }, function(choice)
     if not choice then
       return
     end
-    if choice.kind == 'theme' then
-      themes.apply(choice.value)
-    else
-      set_font(choice.value)
+    local theme_label = choice:match('^Theme: (.*)$')
+    if theme_label then
+      for _, name in ipairs(themes.names) do
+        if themes.themes[name].label == theme_label then
+          themes.apply(name)
+          return
+        end
+      end
+    end
+    local font_label = choice:match('^Font:%s*(.*)$')
+    if font_label then
+      for _, font in ipairs(fonts) do
+        if font.label == font_label then
+          set_font(font.family)
+          return
+        end
+      end
     end
   end)
 end

@@ -13,6 +13,9 @@ PACKAGES=(
   git curl unzip tar make gcc clang nodejs npm python
   tree-sitter-cli ripgrep fd fzf wl-clipboard
 
+  # Image/PDF preview conversion
+  imagemagick poppler
+
   # Language servers
   clang
   lua-language-server

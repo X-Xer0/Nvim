@@ -20,8 +20,8 @@ key fallbacks for the rest.
 | `F8` / `Shift+F8` | Next/previous diagnostic |
 | `Ctrl+Shift+M` | Document diagnostics picker |
 | `Ctrl+Shift+G` | Git status picker |
+| `Ctrl+Shift+E` | Toggle explorer (kitty maps this to Ctrl+B) |
 | `Ctrl+Shift+I` | Format buffer |
-| `Ctrl+Shift+E` | Toggle explorer |
 | `Ctrl+B` | Toggle explorer |
 | `` Ctrl+` `` | Toggle terminal split |
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next/previous buffer |
@@ -111,7 +111,7 @@ mapping is intentionally shadowed by "save file" to match VS Code.
 | `<leader>fb` | Buffers |
 | `<leader>fr` | Recent files |
 | `<leader>fh` | Help tags |
-| `Ctrl+B` / `Ctrl+Shift+E` / `<leader>e` | Explorer |
+| `Ctrl+B` / `Ctrl+Shift+E` / `<leader>e` | Explorer (`Enter`/`Tab` opens files) |
 | `Ctrl+Tab` / `]b` / `[b` | Buffer navigation |
 | `Alt+W` / `<leader>bd` | Close buffer |
 | `` Ctrl+` `` / `<leader>tt` | Terminal |
@@ -143,6 +143,8 @@ lazygit yourself and a keymap.
 | `<leader>ql` | Select/load a session |
 | `<leader>qd` | Delete a session |
 | `<leader>um` | Toggle in-buffer Markdown rendering |
+| `<leader>up` / `:Preview` | Preview image/PDF |
+| `<C-p>` in explorer | Preview image/PDF under cursor |
 | `<leader>st` / `:Todo` | Search TODO/FIXME/HACK/NOTE/XXX |
 | `<leader>sr` / `:Replace` | Project-wide search/replace (grug-far) |
 | `:Format` | Format current buffer |

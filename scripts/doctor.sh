@@ -20,7 +20,7 @@ check() {
 
 echo "== binaries =="
 for b in nvim git curl unzip tar make gcc clang clangd clang-format \
-  node npm python3 tree-sitter rg fd fzf \
+  node npm python3 tree-sitter rg fd fzf magick identify pdftoppm \
   lua-language-server pyright-langserver ruff \
   typescript-language-server prettier stylua shfmt \
   vscode-html-language-server vscode-css-language-server vscode-json-language-server \

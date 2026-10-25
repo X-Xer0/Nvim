@@ -10,8 +10,9 @@ command -v nvim >/dev/null 2>&1 || { echo "nvim not found" >&2; exit 1; }
 nvim --headless +'lua assert(vim.fn.has("nvim-0.12") == 1, "Neovim 0.12 required")' +'qa!' \
   || { echo "Neovim 0.12+ is required." >&2; exit 1; }
 
-echo "== kitty fonts include =="
+echo "== kitty includes =="
 bash scripts/fonts.sh install
+bash scripts/kitty.sh install
 
 echo "== plugins =="
 # First startup installs every feature plugin; ensure_all installs the four

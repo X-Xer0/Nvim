@@ -37,6 +37,7 @@ local features = {
   'format',     -- conform.nvim + format-on-save
   'git',        -- gitsigns
   'explorer',   -- mini.files
+  'preview',    -- image/PDF preview (kitty graphics)
   'replace',    -- grug-far
   'sessions',   -- mini.sessions
   'markdown',   -- render-markdown

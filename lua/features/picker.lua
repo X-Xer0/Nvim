@@ -77,12 +77,12 @@ vim.keymap.set('n', '<leader>sS', picker(function(mod) mod.lsp_workspace_symbols
 vim.keymap.set('n', '<leader>xx', picker(function(mod) mod.diagnostics_workspace() end), { desc = 'Workspace diagnostics' })
 vim.keymap.set('n', '<leader>xd', picker(function(mod) mod.diagnostics_document() end), { desc = 'Document diagnostics' })
 
--- Warm fzf after the editor is already usable. The first picker press also
--- calls get_fzf(), so this is only an optimization.
-vim.api.nvim_create_autocmd('VeryLazy', {
+-- Warm fzf after the editor is already usable. `VeryLazy` is a lazy.nvim
+-- event, not a Neovim event; VimEnter + schedule defers this past startup.
+vim.api.nvim_create_autocmd('VimEnter', {
   once = true,
   callback = function()
-    get_fzf()
+    vim.schedule(get_fzf)
   end,
 })
 

@@ -26,8 +26,11 @@ if grep -q 'FiraCode Nerd Font Mono *installed' <<< "$FONT_LIST"; then
   : > "$FONT_ROOT/kitty/kitty.conf"
   XDG_CONFIG_HOME="$FONT_ROOT" FONTS_NO_RELOAD=1 bash "$ROOT/scripts/fonts.sh" install >/dev/null
   XDG_CONFIG_HOME="$FONT_ROOT" FONTS_NO_RELOAD=1 bash "$ROOT/scripts/fonts.sh" set "FiraCode Nerd Font Mono" >/dev/null
+  XDG_CONFIG_HOME="$FONT_ROOT" bash "$ROOT/scripts/kitty.sh" install >/dev/null
   grep -qx 'font_family FiraCode Nerd Font Mono' "$FONT_ROOT/kitty/fonts.conf"
   grep -qx 'include ./fonts.conf' "$FONT_ROOT/kitty/kitty.conf"
+  grep -qx 'include ./ide-keys.conf' "$FONT_ROOT/kitty/kitty.conf"
+  grep -q '^map ctrl+shift+e send_text all' "$FONT_ROOT/kitty/ide-keys.conf"
   rm -rf -- "$FONT_ROOT"
   echo "font switcher OK"
 else
