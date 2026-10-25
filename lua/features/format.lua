@@ -26,8 +26,14 @@ require('conform').setup({
     sh = { 'shfmt' },
     bash = { 'shfmt' },
     zsh = { 'shfmt' },
-    -- TOML intentionally has no external formatter; conform falls back to the
-    -- taplo language server when used manually.
+    toml = { 'taplo' },
+  },
+  formatters = {
+    taplo = {
+      command = 'taplo',
+      args = { 'fmt', '-' },
+      stdin = true,
+    },
   },
   format_on_save = function(bufnr)
     if not config.format_on_save then

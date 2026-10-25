@@ -210,6 +210,7 @@ local format_cases = {
   { label = 'prettier (json)', exe = 'prettier', ext = '.json', fmt = 'prettier', lines = { '{"a":1,"b":[1,2]}' } },
   { label = 'prettier (yaml)', exe = 'prettier', ext = '.yaml', fmt = 'prettier', lines = { 'a:   1', 'b:  [1,2]' } },
   { label = 'shfmt', exe = 'shfmt', ext = '.sh', fmt = 'shfmt', lines = { 'if [ -z "$x" ];then echo hi;fi' } },
+  { label = 'taplo', exe = 'taplo', ext = '.toml', fmt = 'taplo', lines = { 'title="x"', '[section]', 'a=1', 'b = [1,2,3]' } },
 }
 
 for _, case in ipairs(format_cases) do
@@ -249,7 +250,17 @@ end, 250))
 close_buffer()
 pcall(os.remove, large)
 
--- 11. Misc modules ---------------------------------------------------------
+-- 11. Markdown rendering / sessions ---------------------------------------
+open(fixture('hello.md'))
+vim.wait(1200)
+check('Markdown renderer setup runs', pcall(vim.cmd, 'RenderMarkdown enable'))
+vim.wait(1200)
+check('Markdown rendering produces extmarks', #vim.api.nvim_buf_get_extmarks(0, -1, 0, -1, {}) > 0)
+close_buffer()
+
+check('session can be written', pcall(require('mini.sessions').write, 'nvim-spec-session'))
+
+-- 12. Misc modules ---------------------------------------------------------
 check('fzf-lua module loads', pcall(require, 'fzf-lua'))
 check('gitsigns module loads', pcall(require, 'gitsigns'))
 check('mini.files module loads', pcall(require, 'mini.files'))
@@ -265,7 +276,7 @@ check('doctor report has no errors', (function()
   return false
 end)())
 
--- 12. Summary --------------------------------------------------------------
+-- 13. Summary --------------------------------------------------------------
 print(('\n%d passed, %d failed, %d skipped'):format(T.pass, T.fail, T.skip))
 if T.fail > 0 then
   vim.cmd('cquit 1')

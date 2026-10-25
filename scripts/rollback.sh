@@ -24,7 +24,15 @@ for base in "$HOME/.local/share/nvim" "$HOME/.local/state/nvim" "$HOME/.cache/nv
 done
 
 if [ "$found" -eq 0 ]; then
-  echo "No .pre-minimal backups found." >&2
+  # shellcheck disable=SC2012
+  archive="$(ls -t "$HOME/.local/share"/nvim-pre-minimal-state-*.tar.gz 2>/dev/null | head -n1 || true)"
+  if [ -n "$archive" ]; then
+    echo "No full plugin/data backup found." >&2
+    echo "Old user state archive is available: $archive" >&2
+    echo "Extract with: tar -xzf '$archive' -C ~/.local/state" >&2
+  else
+    echo "No .pre-minimal backups found." >&2
+  fi
   exit 1
 fi
 echo "Rollback done. Start Neovim and run :checkhealth."

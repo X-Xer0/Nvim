@@ -17,3 +17,19 @@ nvim --headless +'qa!' >/dev/null
 
 echo "== running spec =="
 nvim --headless -c "luafile $ROOT/tests/spec.lua"
+
+echo "== font switcher sandbox =="
+FONT_LIST="$(bash "$ROOT/scripts/fonts.sh" list 2>/dev/null || true)"
+if grep -q 'FiraCode Nerd Font Mono *installed' <<< "$FONT_LIST"; then
+  FONT_ROOT="$(mktemp -d)"
+  mkdir -p "$FONT_ROOT/kitty"
+  : > "$FONT_ROOT/kitty/kitty.conf"
+  XDG_CONFIG_HOME="$FONT_ROOT" FONTS_NO_RELOAD=1 bash "$ROOT/scripts/fonts.sh" install >/dev/null
+  XDG_CONFIG_HOME="$FONT_ROOT" FONTS_NO_RELOAD=1 bash "$ROOT/scripts/fonts.sh" set "FiraCode Nerd Font Mono" >/dev/null
+  grep -qx 'font_family FiraCode Nerd Font Mono' "$FONT_ROOT/kitty/fonts.conf"
+  grep -qx 'include ./fonts.conf' "$FONT_ROOT/kitty/kitty.conf"
+  rm -rf -- "$FONT_ROOT"
+  echo "font switcher OK"
+else
+  echo "font switcher SKIPPED (install fonts with: make packages)"
+fi

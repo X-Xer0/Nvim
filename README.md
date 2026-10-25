@@ -2,7 +2,7 @@
 
 A deliberately small, hand-written Neovim configuration for **Neovim 0.12+** on
 **Arch Linux**. Built around native LSP/treesitter/completion APIs instead of a
-distribution, with a hard plugin budget, real tests, and a one-command rollback.
+distribution, with a hard plugin budget, real tests, and plain git for rollback.
 
 - **Machine:** Arch, Neovim REDACTED-VERSION, kitty, Hyprland (works anywhere Neovim does)
 - **Core plugins:** 7 (fzf-lua, gitsigns, conform, nvim-treesitter, mini.nvim,
@@ -11,8 +11,11 @@ distribution, with a hard plugin budget, real tests, and a one-command rollback.
   including five theme plugins
 - **No** LazyVim/NvChad/AstroNvim, Mason, noice, bufferline, dashboard, snacks,
   telescope, nvim-cmp, or nvim-lspconfig
-- **Measured on this laptop** (REDACTED-CPU): headless median ~155 ms, TUI median
-  ~270 ms under normal desktop load
+- **Measured on this laptop** (REDACTED-CPU): headless median ~161 ms, TUI median
+  ~267 ms under normal desktop load
+- **Verified on this machine:** 108/108 headless tests pass, all 12 language
+  servers attach, all 6 formatters work, real-TUI smoke test passes, machine
+  integrity check is clean
 
 ## What you get
 
@@ -58,9 +61,10 @@ make snapshot   # only on a fresh machine, BEFORE make install
 make verify
 ```
 
-> This repository is installed directly at `~/.config/nvim`. The old Neovim
-> data dirs were renamed to `*.pre-minimal-<timestamp>` before this setup was
-> written; see **Rollback**.
+> This repository is installed directly at `~/.config/nvim`. The previous
+> LazyVim/Mason plugin binaries were removed after verification; a 64 KB
+> archive of the old undo/session/shada state is kept in `~/.local/share/`.
+> See **Rollback**.
 
 ## Daily use
 
@@ -224,13 +228,13 @@ line. `:ConfigDoctor` shows what loaded and what failed.
 
 | Command | What it does |
 |---|---|
-| `make test` | Headless spec: options, 15 plugins, keymaps, themes, parsers, LSP attach per language, diagnostics, formatting, large-file guard |
+| `make test` | Headless spec: 108 checks — options, 15 plugins, keymaps, themes, parsers, 12 LSP servers, diagnostics, 6 formatters, Markdown, sessions, large-file guard |
 | `make e2e` | Real pty TUI: starts Neovim, opens a C++ file, quits cleanly |
 | `make bench` | Median headless/TUI startup and plugin count |
 | `make doctor` | Tool/LSP/formatter/font report; `make doctor-strict` exits non-zero if tools are missing |
 | `make snapshot` | Records hashes of shell/Hyprland/Git/kitty/Vim files + package list; run **before** changes |
 | `make verify` | Compares against the snapshot, checks no packages were removed, and confirms `nvim --clean`, `vim`, and `zsh -i` still work |
-| `make rollback` | Moves the new data/state/cache aside and restores the most recent `*.pre-minimal-*` backups |
+| `make rollback` | Restores pre-minimal dirs when a fresh-install backup exists; after this install's cleanup, use git + the state archive described below |
 
 The install does not touch system Neovim, Vim, shell rc files, Hyprland config,
 Git config, or `~/.viminfo`. The only sudo step is `make packages`, and it only
@@ -257,20 +261,40 @@ revisions; there is no auto-update on startup.
 
 ## Rollback / uninstall
 
-Before this config was written, the old dirs were renamed:
+Before this setup was written, the old LazyVim/Mason data was backed up and kept
+until the new setup passed verification, then removed. No old plugin/Mason
+binaries remain (the removal freed ~868 MB). The only retained old data is a
+small archive of user-owned state:
 
 ```text
-~/.local/share/nvim.pre-minimal-<timestamp>
-~/.local/state/nvim.pre-minimal-<timestamp>
-~/.cache/nvim.pre-minimal-<timestamp>
+~/.local/share/nvim-pre-minimal-state-REDACTED-TIMESTAMP.tar.gz   (64 KB)
+  └── old undo/, sessions/, shada/ from LazyVim
 ```
 
-`make rollback` restores them (after moving the new ones aside). To uninstall
-completely:
+Inspect or extract it with:
+
+```bash
+tar -tzf ~/.local/share/nvim-pre-minimal-state-*.tar.gz | head
+tar -xzf ~/.local/share/nvim-pre-minimal-state-*.tar.gz -C ~/.local/state
+```
+
+Config rollback is plain git:
+
+```bash
+cd ~/.config/nvim
+git log --oneline
+git checkout <commit> -- .
+```
+
+`make rollback` still works if you install on another machine and keep the
+`*.pre-minimal-*` dirs from `scripts/backup.sh`; after this install's cleanup
+there are none. `make backup` creates them before a future reinstall.
+
+To uninstall completely:
 
 ```bash
 rm -rf ~/.config/nvim ~/.local/share/nvim ~/.local/state/nvim ~/.cache/nvim
-# then restore any .pre-minimal-* dirs you want
+# optionally remove the old-state archive too
 ```
 
 The kitty fonts include and backup live in `~/.config/kitty/`; remove

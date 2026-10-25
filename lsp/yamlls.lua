@@ -1,7 +1,7 @@
 -- YAML from yaml-language-server.
 return {
   cmd = { 'yaml-language-server', '--stdio' },
-  filetypes = { 'yaml', 'yaml.docker-compose', 'yaml.gitlab' },
+  filetypes = { 'yaml' },
   root_markers = { '.git', '.yamllint', '.yamllint.yml', '.yamllint.yaml' },
   settings = {
     yaml = {

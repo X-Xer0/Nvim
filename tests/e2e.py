@@ -45,7 +45,7 @@ def drain(seconds):
 
 
 try:
-    # Let the UI paint, then ask Neovim to quit through its normal command line.
+    # Let the UI paint, then quit through the normal command line.
     drain(1.5)
     os.write(fd, b":q\r")
     deadline = time.time() + 12

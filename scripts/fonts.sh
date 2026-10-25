@@ -13,6 +13,7 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/kitty"
 KITTY_CONF="$CONFIG_DIR/kitty.conf"
 FONTS_CONF="$CONFIG_DIR/fonts.conf"
 FONT_SIZE="${FONT_SIZE:-14.0}"
+NO_RELOAD="${FONTS_NO_RELOAD:-0}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 FONTS=(
@@ -87,7 +88,9 @@ set_font() {
 font_family $family
 font_size $FONT_SIZE
 EOF
-  if pgrep -x kitty >/dev/null 2>&1; then
+  if [ "$NO_RELOAD" = "1" ]; then
+    printf 'Font set to %s (reload skipped by FONTS_NO_RELOAD=1)\n' "$family"
+  elif pgrep -x kitty >/dev/null 2>&1; then
     # kitty reloads its config on SIGUSR1 (same mechanism as its internal helper).
     pkill -USR1 -x kitty 2>/dev/null || true
     printf 'Font set to %s (kitty reloaded)\n' "$family"
