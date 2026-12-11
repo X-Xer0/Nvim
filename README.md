@@ -4,14 +4,14 @@ A deliberately small, hand-written Neovim configuration for **Neovim 0.12+** on
 **Arch Linux**. Repository: `git@github.com:X-Xer0/Nvim.git`. Built around native LSP/treesitter/completion APIs instead of a
 distribution, with a hard plugin budget, real tests, and plain git for rollback.
 
-- **Machine:** Arch, Neovim REDACTED-VERSION, kitty, Hyprland (works anywhere Neovim does)
+- **Machine:** Arch, Neovim 0.12+, kitty, Hyprland (works anywhere Neovim does)
 - **Core plugins:** 7 (fzf-lua, gitsigns, conform, nvim-treesitter, mini.nvim,
   which-key, blink.cmp)
 - **Requested extras:** grug-far, flash, render-markdown, image/PDF preview,
   and a mini.starter landing page — still under 20 repos including five themes
 - **No** LazyVim/NvChad/AstroNvim, Mason, noice, bufferline, heavyweight dashboard
   plugins, snacks, telescope, nvim-cmp, or nvim-lspconfig
-- **Measured on this laptop** (REDACTED-CPU): headless median ~136 ms, TUI median
+- **Measured on this laptop:** headless median ~136 ms, TUI median
   ~248 ms under normal desktop load (numbers vary with desktop load)
 - **Verified on this machine:** 113/113 headless tests pass, all 12 language
   servers attach, all 6 formatters work, real-TUI smoke test passes, machine
@@ -296,7 +296,7 @@ binaries remain (the removal freed ~868 MB). The only retained old data is a
 small archive of user-owned state:
 
 ```text
-~/.local/share/nvim-pre-minimal-state-REDACTED-TIMESTAMP.tar.gz   (64 KB)
+~/.local/share/nvim-pre-minimal-state-<timestamp>.tar.gz   (64 KB)
   └── old undo/, sessions/, shada/ from LazyVim
 ```
 
